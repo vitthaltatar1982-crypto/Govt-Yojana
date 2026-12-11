@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b3a"><title>शासकीय योजना मित्र</title>
+<style>
+:root{--green:#176b3a;--pale:#eaf5ed;--ink:#183126;--muted:#65766c}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:var(--ink);font-family:Arial,'Noto Sans Devanagari',sans-serif}
+header{background:linear-gradient(135deg,#145c32,#279653);color:white;padding:22px 18px 24px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.logo{font-size:27px}.lang{border:1px solid #ffffff88;background:#ffffff18;color:white;border-radius:18px;padding:8px 13px;font-weight:bold}
+h1{font-size:23px;margin:16px 0 5px}.sub{opacity:.9;font-size:13px}
+.search{margin:17px 0 0;background:white;border-radius:13px;padding:12px 14px;display:flex;gap:9px;align-items:center}
+.search input{border:0;outline:0;width:100%;font-size:15px;color:#173323}
+main{padding:17px 15px 28px}.section{font-size:18px;font-weight:800;margin:9px 2px 13px}
+.notice{background:#fff8e7;border:1px solid #f1dfaa;color:#69531a;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin-bottom:17px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.cat{background:white;border:1px solid #e3ece5;border-radius:15px;padding:15px 12px;text-align:left;min-height:105px;box-shadow:0 2px 8px #163c2010}
+.cat .ico{font-size:25px}.cat b{display:block;margin-top:8px;font-size:14px}.cat small{color:var(--muted)}
+.links{display:grid;gap:10px}.linkcard{background:white;border:1px solid #e3ece5;border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px}
+.linkcard .symbol{font-size:24px}.linkcard b{display:block;font-size:14px}.linkcard small{color:var(--muted);font-size:12px}
+a{color:var(--green);text-decoration:none;font-weight:bold}.linkcard a{margin-left:auto;white-space:nowrap;font-size:12px}
+footer{text-align:center;color:#718077;font-size:11px;padding:12px 15px 28px;line-height:1.6}
+.hidden{display:none}.result{background:white;border:1px solid #e3ece5;border-radius:13px;padding:13px;margin:9px 0}.result b{display:block;margin-bottom:5px}
+</style></head><body>
+<header><div class="top"><div class="logo">🏛️</div><button class="lang" onclick="toggleLang()">मराठी / EN</button></div>
+<h1 id="title">शासकीय योजना मित्र</h1><div class="sub" id="tagline">शासकीय योजनांची माहिती एका ठिकाणी</div>
+<div class="search">🔎 <input id="search" placeholder="योजना किंवा विभाग शोधा..." oninput="searchItems()"></div></header>
+<main>
+<div class="notice" id="notice">महत्त्वाची सूचना: हे माहिती-सहाय्यक ॲप आहे. अर्ज, पात्रता, अंतिम तारीख व लाभाची खात्री संबंधित अधिकृत सरकारी पोर्टलवर करा. ॲप कोणत्याही सरकारी विभागाचे अधिकृत ॲप नाही.</div>
+<div class="section" id="catTitle">योजना प्रकार निवडा</div>
+<div class="grid" id="categories">
+<button class="cat" onclick="showCategory('farmer')"><span class="ico">🌾</span><b data-mr="शेतकरी योजना" data-en="Farmer schemes">शेतकरी योजना</b><small data-mr="शेती व अनुदान" data-en="Agriculture & subsidy">शेती व अनुदान</small></button>
+<button class="cat" onclick="showCategory('student')"><span class="ico">🎓</span><b data-mr="विद्यार्थी योजना" data-en="Student schemes">विद्यार्थी योजना</b><small data-mr="शिष्यवृत्ती व शिक्षण" data-en="Scholarships & education">शिष्यवृत्ती व शिक्षण</small></button>
+<button class="cat" onclick="showCategory('women')"><span class="ico">👩‍👧</span><b data-mr="महिला व बालकल्याण" data-en="Women & child welfare">महिला व बालकल्याण</b><small data-mr="महिला सक्षमीकरण" data-en="Women empowerment">महिला सक्षमीकरण</small></button>
+<button class="cat" onclick="showCategory('job')"><span class="ico">💼</span><b data-mr="रोजगार व कौशल्य" data-en="Jobs & skills">रोजगार व कौशल्य</b><small data-mr="प्रशिक्षण व स्वयंरोजगार" data-en="Training & self-employment">प्रशिक्षण व स्वयंरोजगार</small></button>
+<button class="cat" onclick="showCategory('health')"><span class="ico">🏥</span><b data-mr="आरोग्य योजना" data-en="Health schemes">आरोग्य योजना</b><small data-mr="आरोग्य संरक्षण" data-en="Health protection">आरोग्य संरक्षण</small></button>
+<button class="cat" onclick="showCategory('housing')"><span class="ico">🏠</span><b data-mr="घरकुल योजना" data-en="Housing schemes">घरकुल योजना</b><small data-mr="गृहनिर्माण सहाय्य" data-en="Housing assistance">गृहनिर्माण सहाय्य</small></button>
+<button class="cat" onclick="showCategory('social')"><span class="ico">🤝</span><b data-mr="सामाजिक सुरक्षा" data-en="Social security">सामाजिक सुरक्षा</b><small data-mr="ज्येष्ठ व दिव्यांग" data-en="Senior citizens & disability">ज्येष्ठ व दिव्यांग</small></button>
+<button class="cat" onclick="showCategory('all')"><span class="ico">📋</span><b data-mr="सर्व योजना" data-en="All schemes">सर्व योजना</b><small data-mr="केंद्र व राज्य" data-en="Central & state">केंद्र व राज्य</small></button>
+</div>
+<div id="results" class="hidden"><div class="section" id="resultTitle">योजना व माहिती</div><div id="resultList"></div></div>
+<div class="section" style="margin-top:24px" id="officialTitle">अधिकृत सरकारी पोर्टल</div>
+<div class="links">
+<div class="linkcard"><span class="symbol">🇮🇳</span><div><b>myScheme – भारत सरकार</b><small id="myschemeDesc">केंद्र व राज्य योजनांचा शोध आणि पात्रता माहिती</small></div><a href="https://www.myscheme.gov.in/">उघडा ↗</a></div>
+<div class="linkcard"><span class="symbol">📚</span><div><b>MahaDBT – महाराष्ट्र</b><small id="mahadbtDesc">शिष्यवृत्ती व DBT योजनांसाठी पोर्टल</small></div><a href="https://mahadbt.maharashtra.gov.in/">उघडा ↗</a></div>
+<div class="linkcard"><span class="symbol">🧾</span><div><b>Aaple Sarkar</b><small id="aapleDesc">महाराष्ट्र शासनाच्या नागरिक सेवा</small></div><a href="https://aaplesarkar.mahaonline.gov.in/">उघडा ↗</a></div>
+</div>
+</main><footer id="footer">शासकीय योजना मित्र • माहिती-सहाय्यक ॲप<br>अधिकृत पात्रता व अर्ज प्रक्रियेसाठी संबंधित शासन पोर्टलच अंतिम मानावे.</footer>
+<script>
+let lang='mr';
+const data=[
+{cat:'farmer',mr:'प्रधानमंत्री किसान सन्मान निधी (PM-KISAN)',en:'PM-KISAN',descMr:'पात्र शेतकरी कुटुंबांसाठी केंद्र सरकारची उत्पन्न सहाय्य योजना. पात्रता व हप्त्यांची स्थिती अधिकृत पोर्टलवर तपासा.',descEn:'Income support scheme for eligible farmer families. Check eligibility and instalment status on the official portal.',url:'https://pmkisan.gov.in/'},
+{cat:'farmer',mr:'प्रधानमंत्री पीक विमा योजना',en:'Pradhan Mantri Fasal Bima Yojana',descMr:'अधिसूचित पिकांसाठी पीक विमा. हंगाम, अधिसूचना व अर्जाची मुदत तपासा.',descEn:'Crop insurance for notified crops. Check season notifications and deadlines.',url:'https://pmfby.gov.in/'},
+{cat:'student',mr:'महाराष्ट्र शिष्यवृत्ती व MahaDBT',en:'Maharashtra scholarships & MahaDBT',descMr:'विविध विभागांच्या शिष्यवृत्ती व शुल्क परतावा योजनांची माहिती.',descEn:'Scholarships and fee reimbursement schemes from various departments.',url:'https://mahadbt.maharashtra.gov.in/'},
+{cat:'women',mr:'महिला व बालकल्याण योजना',en:'Women & child welfare schemes',descMr:'महिला व बालकल्याण विभागाच्या अद्ययावत योजना अधिकृत पोर्टलवर शोधा.',descEn:'Find current women and child welfare schemes on official portals.',url:'https://www.myscheme.gov.in/'},
+{cat:'job',mr:'कौशल्य विकास व रोजगार योजना',en:'Skill development & employment',descMr:'प्रशिक्षण, कौशल्य विकास व रोजगाराच्या योजना शोधा.',descEn:'Discover training, skill development and employment schemes.',url:'https://www.myscheme.gov.in/'},
+{cat:'health',mr:'आयुष्मान भारत – PM-JAY',en:'Ayushman Bharat – PM-JAY',descMr:'पात्र कुटुंबांसाठी आरोग्य संरक्षणाची माहिती व रुग्णालय शोध.',descEn:'Health coverage information and hospital search for eligible families.',url:'https://pmjay.gov.in/'},
+{cat:'housing',mr:'प्रधानमंत्री आवास योजना',en:'Pradhan Mantri Awas Yojana',descMr:'ग्रामीण व शहरी घरकुल योजनांची पात्रता व अर्ज माहिती तपासा.',descEn:'Check eligibility and application information for rural and urban housing.',url:'https://pmaymis.gov.in/'},
+{cat:'social',mr:'सामाजिक सुरक्षा योजना',en:'Social security schemes',descMr:'ज्येष्ठ नागरिक, दिव्यांग व इतर पात्र लाभार्थ्यांसाठी योजना शोधा.',descEn:'Find schemes for senior citizens, persons with disabilities and other eligible beneficiaries.',url:'https://www.myscheme.gov.in/'}
+];
+function toggleLang(){lang=lang==='mr'?'en':'mr';document.documentElement.lang=lang;document.getElementById('title').textContent=lang==='mr'?'शासकीय योजना मित्र':'Government Scheme Mitra';document.getElementById('tagline').textContent=lang==='mr'?'शासकीय योजनांची माहिती एका ठिकाणी':'Government scheme information in one place';document.getElementById('search').placeholder=lang==='mr'?'योजना किंवा विभाग शोधा...':'Search schemes or departments...';document.getElementById('notice').textContent=lang==='mr'?'महत्त्वाची सूचना: हे माहिती-सहाय्यक ॲप आहे. अर्ज, पात्रता, अंतिम तारीख व लाभाची खात्री संबंधित अधिकृत सरकारी पोर्टलवर करा. ॲप कोणत्याही सरकारी विभागाचे अधिकृत ॲप नाही.':'Important: This is an information assistant, not an official government app. Verify eligibility, benefits and deadlines on the relevant official portal.';document.getElementById('catTitle').textContent=lang==='mr'?'योजना प्रकार निवडा':'Choose a scheme category';document.getElementById('officialTitle').textContent=lang==='mr'?'अधिकृत सरकारी पोर्टल':'Official government portals';document.querySelectorAll('[data-mr]').forEach(e=>e.textContent=e.dataset[lang]);document.getElementById('myschemeDesc').textContent=lang==='mr'?'केंद्र व राज्य योजनांचा शोध आणि पात्रता माहिती':'Search central and state schemes and eligibility';document.getElementById('mahadbtDesc').textContent=lang==='mr'?'शिष्यवृत्ती व DBT योजनांसाठी पोर्टल':'Scholarship and DBT portal';document.getElementById('aapleDesc').textContent=lang==='mr'?'महाराष्ट्र शासनाच्या नागरिक सेवा':'Maharashtra citizen services';document.getElementById('footer').innerHTML=lang==='mr'?'शासकीय योजना मित्र • माहिती-सहाय्यक ॲप<br>अधिकृत पात्रता व अर्ज प्रक्रियेसाठी संबंधित शासन पोर्टलच अंतिम मानावे.':'Government Scheme Mitra • Information assistant<br>Always rely on the relevant government portal for final eligibility and application rules.';if(!document.getElementById('results').classList.contains('hidden'))showCategory('all');}
+function render(items){let box=document.getElementById('resultList');box.innerHTML='';items.forEach(x=>{let d=document.createElement('div');d.className='result';let name=lang==='mr'?x.mr:x.en,desc=lang==='mr'?x.descMr:x.descEn;d.innerHTML='<b></b><div style="font-size:13px;line-height:1.5;color:#52645a;margin-bottom:9px"></div><a target="_blank" rel="noopener">अधिकृत माहिती / Official details ↗</a>';d.children[0].textContent=name;d.children[1].textContent=desc;d.querySelector('a').href=x.url;box.appendChild(d);});document.getElementById('results').classList.remove('hidden');}
+function showCategory(cat){let items=cat==='all'?data:data.filter(x=>x.cat===cat);document.getElementById('resultTitle').textContent=lang==='mr'?'योजना व अधिकृत माहिती':'Schemes & official information';render(items);document.getElementById('results').scrollIntoView({behavior:'smooth'});}
+function searchItems(){let q=document.getElementById('search').value.toLowerCase().trim();if(!q){document.getElementById('results').classList.add('hidden');return;}let items=data.filter(x=>(x.mr+x.en+x.descMr+x.descEn).toLowerCase().includes(q));document.getElementById('resultTitle').textContent=lang==='mr'?'शोध परिणाम':'Search results';render(items);}
+</script></body></html>
